@@ -123,15 +123,20 @@ Each experiment in this laboratory manual is organized using the following forma
 6. **Result** – Conclusion obtained from the experiment.
 7. **Application Problems** – Relevant mathematical and engineering applications.
 
-## Course Outcomes
+## Course Outcomes (COs)
 
-Upon successful completion of the laboratory exercises, students will be able to:
+After the successful completion of the course, the students will be able to:
 
-- **CO1:** Compute and implement gradient, divergence, and curl of vector fields.
-- **CO2:** Evaluate line integrals and analyze work, flux, and circulation.
-- **CO3:** Apply vector integral theorems to solve computational problems.
-- **CO4:** Solve homogeneous linear ordinary differential equations computationally.
-- **CO5:** Solve non-homogeneous linear ordinary differential equations using appropriate techniques.
+- **CO1:** Apply the concepts of vector differentiation to compute gradients, divergence, and curl of vector fields and use computational mathematics to implement vector differentiation algorithms.
+
+- **CO2:** Apply the concept of vector line integrals and their applications in calculating work, flux and circulation along curves in vector fields and use computational mathematics to implement algorithms for computing line integrals and analyze results graphically and numerically.
+
+- **CO3:** Apply vector integral theorems such as Green's theorem, Stokes' theorem, and the divergence theorem in three-dimensional space and use computational mathematics techniques to implement algorithms for computing surface integrals, line integrals and applying vector integral theorems numerically.
+
+- **CO4:** Solve homogeneous linear ordinary differential equations (ODEs) with constant coefficients and use computational mathematics to implement algorithms for solving homogeneous linear ODEs with constant coefficients numerically.
+
+- **CO5:** Apply techniques such as variation of parameters and operator method to solve nonhomogeneous linear ODEs and use computational mathematics to implement algorithms for solving nonhomogeneous linear ODEs numerically.
+
 
 
 ## CO–PO Mapping
