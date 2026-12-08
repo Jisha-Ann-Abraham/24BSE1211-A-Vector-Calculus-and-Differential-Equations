@@ -47,8 +47,7 @@ The following experiments are included in this laboratory manual. A minimum of e
 The following software and Python libraries are recommended for performing the experiments.
 
 ### Software
-- Python 3.x
-- Jupyter Notebook / Google Colab / VS Code
+- Google Colab 
 
 ### Python Libraries
 - NumPy – Numerical computations and array operations.
@@ -59,19 +58,7 @@ The following software and Python libraries are recommended for performing the e
 
 ## Installation
 
-Install the required Python libraries using pip:
-
-```bash
-pip install numpy sympy matplotlib scipy pandas jupyter
-```
-
-To launch Jupyter Notebook:
-
-```bash
-jupyter notebook
-```
-
-Alternatively, experiments can be executed using Google Colab without installing Python locally.
+Experiments can be executed using Google Colab without installing Python locally.
 
 ## Repository Structure
 
