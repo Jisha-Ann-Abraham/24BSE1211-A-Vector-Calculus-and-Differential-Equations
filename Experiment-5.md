@@ -29,8 +29,10 @@ $$
 \frac{d\vec{r}}{dt}
 =
 \frac{dx}{dt}\hat{i}
-+\frac{dy}{dt}\hat{j}
-+\frac{dz}{dt}\hat{k}
++
+\frac{dy}{dt}\hat{j}
++
+\frac{dz}{dt}\hat{k}
 $$
 
 The line integral of the vector field along the curve is defined as:
