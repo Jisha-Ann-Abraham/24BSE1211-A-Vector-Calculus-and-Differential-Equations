@@ -60,18 +60,6 @@ P & Q & R
 \end{vmatrix}
 $$
 
-Expanding the determinant,
-
-$$
-\nabla \times \vec{F}
-=
-\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\right)\hat{i}
-+
-\left(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\right)\hat{j}
-+
-\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\hat{k}
-$$
-
 The magnitude of the curl represents the strength of local rotation, and its direction indicates the axis of rotation.
 
 **Python Libraries Used**
@@ -135,6 +123,90 @@ $$
 
 and plot the vector fields.
 
+**Python Program**
+
+```python
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+from sympy.vector import CoordSys3D
+
+# Define the coordinate system
+N = sp.vector.CoordSys3D('N')
+
+# Define the vector field
+F = (N.x * N.y) * N.i + (N.y * N.z) * N.j + (N.z * N.x) * N.k
+F
+
+# Compute the divergence
+divergence_F = sp.vector.divergence(F)
+divergence_F
+
+# Compute the curl
+curl_F = sp.vector.curl(F)
+curl_F
+
+# Define the grid
+x_vals = np.linspace(-3, 3, 10)
+y_vals = np.linspace(-3, 3, 10)
+z_vals = np.linspace(-3, 3, 10)
+X, Y, Z = np.meshgrid(x_vals, y_vals, z_vals)
+
+# Initialize arrays to store the vector field components
+U = np.zeros_like(X)
+V = np.zeros_like(Y)
+W = np.zeros_like(Z)
+
+# Initialize arrays to store the curl components
+Curl_U = np.zeros_like(X)
+Curl_V = np.zeros_like(Y)
+Curl_W = np.zeros_like(Z)
+
+# Evaluate the vector field and curl at each grid point
+for i in range(X.shape[0]):
+    for j in range(X.shape[1]):
+        for k in range(X.shape[2]):
+            point = {
+                N.x: X[i, j, k],
+                N.y: Y[i, j, k],
+                N.z: Z[i, j, k]
+            }
+
+            F_evaluated = F.subs(point)
+            U[i, j, k] = float(F_evaluated.dot(N.i))
+            V[i, j, k] = float(F_evaluated.dot(N.j))
+            W[i, j, k] = float(F_evaluated.dot(N.k))
+
+            curl_evaluated = curl_F.subs(point)
+            Curl_U[i, j, k] = float(curl_evaluated.dot(N.i))
+            Curl_V[i, j, k] = float(curl_evaluated.dot(N.j))
+            Curl_W[i, j, k] = float(curl_evaluated.dot(N.k))
+
+# Plot the original vector field
+fig = plt.figure(figsize=(12, 6))
+
+ax1 = fig.add_subplot(121, projection='3d')
+ax1.quiver(X, Y, Z, U, V, W, length=1, normalize=True)
+ax1.set_xlabel('X')
+ax1.set_ylabel('Y')
+ax1.set_zlabel('Z')
+ax1.set_title('Original Vector Field')
+
+# Plot the curl of the vector field
+ax2 = fig.add_subplot(122, projection='3d')
+ax2.quiver(
+    X, Y, Z, Curl_U, Curl_V, Curl_W,
+    length=1, normalize=True, color='r'
+)
+ax2.set_xlabel('X')
+ax2.set_ylabel('Y')
+ax2.set_zlabel('Z')
+ax2.set_title('Curl of the Vector Field')
+
+plt.tight_layout()
+plt.show()
+```
+
 ### **5. Applications**
 
 #### **5.1 Application Problem: Fluid Flow in a Cylindrical Pipe**
@@ -149,6 +221,89 @@ $$
 
 (ii) Determine the curl $\nabla \times \vec{V}$, which measures the rotation or swirling strength of the fluid around a point, at any point $(x,y,z)$ in the pipe.
 
+**Python Program**
+
+```python
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define the coordinate system
+N = sp.vector.CoordSys3D('N')
+
+# Define the vector field
+F = (-N.y) * N.i + (N.x) * N.j + (0 * N.z) * N.k
+F
+
+# Compute the divergence
+divergence_F = sp.vector.divergence(F)
+divergence_F
+
+# Compute the curl
+curl_F = sp.vector.curl(F)
+curl_F
+
+# Define the grid
+x_vals = np.linspace(-3, 3, 10)
+y_vals = np.linspace(-3, 3, 10)
+z_vals = np.linspace(-3, 3, 10)
+X, Y, Z = np.meshgrid(x_vals, y_vals, z_vals)
+
+# Initialize arrays to store the vector field components
+U = np.zeros_like(X)
+V = np.zeros_like(Y)
+W = np.zeros_like(Z)
+
+# Initialize arrays to store the curl components
+Curl_U = np.zeros_like(X)
+Curl_V = np.zeros_like(Y)
+Curl_W = np.zeros_like(Z)
+
+# Evaluate the vector field and curl at each grid point
+for i in range(X.shape[0]):
+    for j in range(X.shape[1]):
+        for k in range(X.shape[2]):
+            point = {
+                N.x: X[i, j, k],
+                N.y: Y[i, j, k],
+                N.z: Z[i, j, k]
+            }
+
+            F_evaluated = F.subs(point)
+            U[i, j, k] = float(F_evaluated.dot(N.i))
+            V[i, j, k] = float(F_evaluated.dot(N.j))
+            W[i, j, k] = float(F_evaluated.dot(N.k))
+
+            curl_evaluated = curl_F.subs(point)
+            Curl_U[i, j, k] = float(curl_evaluated.dot(N.i))
+            Curl_V[i, j, k] = float(curl_evaluated.dot(N.j))
+            Curl_W[i, j, k] = float(curl_evaluated.dot(N.k))
+
+# Plot the original vector field
+fig = plt.figure(figsize=(12, 6))
+
+ax1 = fig.add_subplot(121, projection='3d')
+ax1.quiver(X, Y, Z, U, V, W, length=1, normalize=True)
+ax1.set_xlabel('X')
+ax1.set_ylabel('Y')
+ax1.set_zlabel('Z')
+ax1.set_title('Original Vector Field')
+
+# Plot the curl of the vector field
+ax2 = fig.add_subplot(122, projection='3d')
+ax2.quiver(
+    X, Y, Z, Curl_U, Curl_V, Curl_W,
+    length=1, normalize=True, color='r'
+)
+ax2.set_xlabel('X')
+ax2.set_ylabel('Y')
+ax2.set_zlabel('Z')
+ax2.set_title('Curl of the Vector Field')
+
+plt.tight_layout()
+plt.show()
+```
+
 #### **5.2 Application Problem: Electromagnetic Field Distribution**
 
 In an electromagnetic system, the electric field intensity at a point in space is represented by the vector field:
@@ -161,7 +316,95 @@ $$
 - Compute the curl of the electric field to check whether circulating field exists.
 - Visualize the vector field and its curl using Python.
 
+**Python Program**
+
+```python
+# Import required libraries
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+from sympy.vector import CoordSys3D
+
+# Define 3D coordinate system
+N = CoordSys3D('N')
+
+# Define the electric field
+E = (2 * N.x) * N.i + (N.x + N.y) * N.j + (3 * N.z) * N.k
+E
+
+# Divergence of electric field
+div_E = sp.vector.divergence(E)
+div_E
+
+# Curl of electric field
+curl_E = sp.vector.curl(E)
+curl_E
+
+# Define the grid
+x_vals = np.linspace(-2, 2, 6)
+y_vals = np.linspace(-2, 2, 6)
+z_vals = np.linspace(-2, 2, 6)
+
+X, Y, Z = np.meshgrid(x_vals, y_vals, z_vals)
+
+# Initialize arrays to store the electric field components
+U = np.zeros_like(X)
+Vv = np.zeros_like(Y)
+W = np.zeros_like(Z)
+
+# Initialize arrays to store the curl components
+Curl_U = np.zeros_like(X)
+Curl_V = np.zeros_like(Y)
+Curl_W = np.zeros_like(Z)
+
+# Evaluate the electric field and curl at each grid point
+for i in range(X.shape[0]):
+    for j in range(X.shape[1]):
+        for k in range(X.shape[2]):
+
+            point = {
+                N.x: X[i, j, k],
+                N.y: Y[i, j, k],
+                N.z: Z[i, j, k]
+            }
+
+            E_evaluated = E.subs(point)
+            U[i, j, k] = float(E_evaluated.dot(N.i))
+            Vv[i, j, k] = float(E_evaluated.dot(N.j))
+            W[i, j, k] = float(E_evaluated.dot(N.k))
+
+            curl_evaluated = curl_E.subs(point)
+            Curl_U[i, j, k] = float(curl_evaluated.dot(N.i))
+            Curl_V[i, j, k] = float(curl_evaluated.dot(N.j))
+            Curl_W[i, j, k] = float(curl_evaluated.dot(N.k))
+
+# Plot the original electric field
+fig = plt.figure(figsize=(12, 6))
+
+ax1 = fig.add_subplot(121, projection='3d')
+ax1.quiver(X, Y, Z, U, Vv, W, normalize=True, length=1)
+ax1.set_xlabel('X')
+ax1.set_ylabel('Y')
+ax1.set_zlabel('Z')
+ax1.set_title('Electric Field Distribution')
+
+# Plot the curl of the electric field
+ax2 = fig.add_subplot(122, projection='3d')
+ax2.quiver(
+    X, Y, Z, Curl_U, Curl_V, Curl_W,
+    normalize=True, length=1
+)
+ax2.set_xlabel('X')
+ax2.set_ylabel('Y')
+ax2.set_zlabel('Z')
+ax2.set_title('Curl of Electric Field')
+
+plt.tight_layout()
+plt.show()
+```
+
 ### **6. Result and Discussion**
 
 The divergence and curl of the given vector fields were successfully computed using SymPy. Divergence was identified as a scalar quantity, whereas curl was identified as a vector quantity. The original vector fields and their corresponding curl fields were visualized using three-dimensional quiver plots in Matplotlib. The application problems demonstrated the use of divergence and curl in analysing fluid flow and electromagnetic field distributions.
+
 
