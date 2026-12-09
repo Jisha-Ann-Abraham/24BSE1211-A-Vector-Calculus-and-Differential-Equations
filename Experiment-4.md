@@ -408,3 +408,4 @@ plt.show()
 The divergence and curl of the given vector fields were successfully computed using SymPy. Divergence was identified as a scalar quantity, whereas curl was identified as a vector quantity. The original vector fields and their corresponding curl fields were visualized using three-dimensional quiver plots in Matplotlib. The application problems demonstrated the use of divergence and curl in analysing fluid flow and electromagnetic field distributions.
 
 
+Google Colab File: [Colab File](https://colab.research.google.com/drive/1GNHYB1_6muc5OHtmlqzwcRNVXZ0jJkKD)
