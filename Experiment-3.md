@@ -286,3 +286,4 @@ plt.show()
 
 The gradient of the given scalar fields was successfully computed using symbolic differentiation in Python. The gradient vector fields were visualized using Matplotlib, and the temperature distribution was represented using a contour plot. The application problems demonstrated how gradients can be used to analyze the direction and rate of change of physical quantities such as temperature and signal power.
 
+Google Colab File: [Colab File](https://colab.research.google.com/drive/1TE7uuGZ8MHxlKdWEUtMimKCAiTiyRi4m)
