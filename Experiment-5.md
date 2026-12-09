@@ -37,17 +37,17 @@ The derivative of the position vector is:
 
 The line integral of the vector field along the curve is defined as:
 
-$$
+```math
 \int_C \vec{F}\cdot d\vec{r}
 =
 \int_a^b
 \vec{F}(\vec{r}(t))\cdot
 \frac{d\vec{r}}{dt}\,dt
-$$
+```
 
 Expanding the dot product,
 
-$$
+```math
 \int_C \vec{F}\cdot d\vec{r}
 =
 \int_a^b
@@ -56,7 +56,7 @@ P\frac{dx}{dt}
 +Q\frac{dy}{dt}
 +R\frac{dz}{dt}
 \right]dt
-$$
+```
 
 The line integral represents the work done by a force field when a particle moves along a specified path.
 
