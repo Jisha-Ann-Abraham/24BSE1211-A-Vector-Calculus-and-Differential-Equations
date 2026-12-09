@@ -18,10 +18,10 @@ $$
 
 Let the curve $C$ be parameterized by:
 
-$
+$$
 \vec{r}(t)=x(t)\hat{i}+y(t)\hat{j}+z(t)\hat{k},
 \quad a\leq t\leq b
-$
+$$
 
 The derivative of the position vector is:
 
