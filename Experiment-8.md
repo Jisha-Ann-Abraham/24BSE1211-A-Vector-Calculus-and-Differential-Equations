@@ -317,3 +317,5 @@ plt.show()
 ## 6. Result and Discussion
 
 The given homogeneous linear differential equations were successfully solved using Python by applying the initial conditions. The corresponding solutions were visualized graphically, demonstrating the use of computational tools in solving and analyzing homogeneous differential equations and their practical applications.
+
+Google Colab File: [Colab File](https://colab.research.google.com/drive/1m4cSgueCfwPL09yjfgRahFdxNHv5aVrD)
